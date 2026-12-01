@@ -3,7 +3,7 @@ import { getMemory } from "../config/memory.js";
 
 import {SystemMessage,HumanMessage,AIMessage} from "@langchain/core/messages";
 import { deductCredits } from "../utils/deductCredits.js";
-import { checkAgentLimit } from "../config/agentlimits.js";
+import { checkAgentLimit } from "../config/agentLimit.js";
 
 export const chatAgent = async (state) => {
 

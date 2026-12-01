@@ -1,3 +1,4 @@
+import crypto from "crypto";
 import axios from "axios"
 import { PLANS } from "../config/Plans.js"
 import razorpay from "../config/razorpay.js"
@@ -37,36 +38,45 @@ export const createOrder=async (req,res)=>{
         return res.status(500).json({messdage:`create order error${error}`})
     }
 }
-export const verifyPayment = async () => {
+export const verifyPayment = async (req, res) => {
     try {
-        const {razorpay_order_id, razorpay_payment_id,razorpay_signature} = req.body
+        const {
+            razorpay_order_id,
+            razorpay_payment_id,
+            razorpay_signature
+        } = req.body;
 
-        const generateSignature=crypto
-                                .createHmac("sha256",process.env.RAZORPAY_KEY_SECRET)
-                                .update(`${razorpay_order_id}|${razorpay_payment_id}`)
-                                .digest("hex")
+        const generateSignature = crypto
+            .createHmac("sha256", process.env.RAZORPAY_KEY_SECRET)
+            .update(`${razorpay_order_id}|${razorpay_payment_id}`)
+            .digest("hex");
 
-    if(generateSignature !== razorpay_signature){
-        return res.status(400).json({message:"Payment Verification Failed"})
-    }
+        if (generateSignature !== razorpay_signature) {
+            return res.status(400).json({ message: "Payment Verification Failed" });
+        }
 
-    const payment=await Payment.findOne({orderId:razorpay_order_id})
+        const payment = await Payment.findOne({ orderId: razorpay_order_id });
 
-    if(!payment){
-        return res.status(404).json({message:"Payment Not Found"})
-    }
+        if (!payment) {
+            return res.status(404).json({ message: "Payment Not Found" });
+        }
 
-    payment.status="paid"
-    payment.paymentId=razorpay_payment_id
-    await payment.save()
+        payment.status = "paid";
+        payment.paymentId = razorpay_payment_id;
 
-    await axios.post(`${process.env.AUTH_SERVICE_URL}/update-plan`,{userId:payment.userId,plan:Payment.plan,
-        credits:payment.credits  })
-    
-    return res.status(200).json ({message:"Payement Verified"})  
+        await payment.save();
+
+        await axios.post(`${process.env.AUTH_SERVICE_URL}/update-plan`, {
+            userId: payment.userId,
+            plan: payment.plan,
+            credits: payment.credits
+        });
+
+        return res.status(200).json({ message: "Payment Verified" });
 
     } catch (error) {
-        return res.status(500).json({message:`verify payement error ${error}`})
+        return res.status(500).json({
+            message: `verify payment error ${error}`
+        });
     }
-}
-
+};
