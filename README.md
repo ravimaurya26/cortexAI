@@ -25,6 +25,44 @@ The platform combines a React-based frontend with a Node.js and Express.js micro
 
 The goal is to build an intelligent workspace where users can interact with AI, upload files, generate useful outputs, and manage conversations through a responsive interface.
 
+---
+
+## 📸 Project Screenshots
+
+Explore the major features and capabilities of cortexAI.
+
+### 1. AI Chat Interface
+The main conversational workspace with multiple specialized AI agents.
+
+![Chat Interface](assets/chat-interface.bmp)
+
+### 2. Billing & Subscription
+Credit-based billing system with subscription plans and payment integration.
+
+![Billing Service](assets/billing.bmp)
+
+### 3. AI Coding & Live Preview
+AI-powered coding assistance with code generation and preview capabilities.
+
+![Coding Preview](assets/coding-preview.bmp)
+
+### 4. AI Image Generation
+Generate AI-powered images using the image generation workflow.
+
+![Image Generation](assets/image-generation.bmp)
+
+### 5. AI PowerPoint Generation
+Create AI-powered PowerPoint presentations.
+
+![PPT Generation](assets/ppt-generation.bmp)
+
+### 6. AI PDF Generation
+Generate PDF documents through the AI-powered document workflow.
+
+![PDF Generation](assets/pdf-generation.bmp)
+
+---
+
 ## ✨ Key Features
 
 ### 🤖 Multi-Agent AI System
